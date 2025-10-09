@@ -21,7 +21,13 @@ class BankAccount {
     public func deposit(amount: Double, depositType: DepositType) {
         guard amount > 0 else { return }
         
-        self.balance += amount
+        switch depositType {
+        case .check, .cash:
+            self.balance += amount
+        case .transfer:
+            print("Do nothing!")
+        }
+        
     }
     
     public func getBalance() -> Double {
