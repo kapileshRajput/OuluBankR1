@@ -6,9 +6,16 @@
 //
 
 import Testing
+@testable import OuluBankR1
 
 struct BankAccountTests {
 
-  
+    @Test("deposit_amount_using_check_increases_balance")
+    func deposit_amount_using_check_increases_balance() {
+        let bankAccount = BankAccount(accountNumber: "1223456", balance: 500)
+        bankAccount.deposit(amount: 200, depositType: .check)
+        
+        #expect(bankAccount.getBalance() == 700)
+    }
     
 }
