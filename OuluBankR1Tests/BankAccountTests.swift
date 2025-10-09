@@ -10,14 +10,15 @@ import Testing
 
 struct BankAccountTests {
 
-    @Test("deposit_amount_using_check_increases_balance")
-    func deposit_amount_using_check_increases_balance() {
+    @Test(arguments: [DepositType.check, DepositType.cash])
+    func deposit_amount_using_check_or_cash_increases_balance(_ depositType: DepositType) {
         let bankAccount = BankAccount(accountNumber: "1223456", balance: 500)
-        bankAccount.deposit(amount: 200, depositType: .check)
+        bankAccount.deposit(amount: 200, depositType: depositType)
         
         #expect(bankAccount.getBalance() == 700)
     }
     
+    /*
     @Test("deposit_amount_using_cash_increases_balance")
     func deposit_amount_using_cash_increases_balance() {
         let bankAccount = BankAccount(accountNumber: "1223456", balance: 500)
@@ -25,5 +26,6 @@ struct BankAccountTests {
         
         #expect(bankAccount.getBalance() == 700)
     }
+     */
     
 }
