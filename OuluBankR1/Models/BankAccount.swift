@@ -6,8 +6,6 @@
 //
 
 import Foundation
-        
-// create BankAccount class 
 
 class BankAccount {
     private var balance: Double = 0.0
@@ -18,8 +16,10 @@ class BankAccount {
         self.balance = balance
     }
     
-    public func deposit(amount: Double, depositType: DepositType) {
-        guard amount > 0 else { return }
+    public func deposit(amount: Double, depositType: DepositType) throws {
+        guard amount > 0 else {
+            throw BankAccountError.invalidAmount
+        }
         
         let transferFeePercentage: Double = 0.02 // 2%
         
@@ -40,4 +40,9 @@ class BankAccount {
 
 enum DepositType {
     case cash, check, transfer
+}
+
+
+enum BankAccountError: Error {
+    case invalidAmount
 }

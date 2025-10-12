@@ -17,7 +17,7 @@ struct BankAccountTests {
         let depositAmount: Double = 200.0
         
         // ACT/ACTION [It is a good practice to make sure that ACT part is only a single line.]
-        bankAccount.deposit(amount: depositAmount, depositType: depositType)
+        try? bankAccount.deposit(amount: depositAmount, depositType: depositType)
         
         // ASSERT [Can be multiple asserts.]
         #expect(bankAccount.getBalance() == 700)
@@ -28,16 +28,23 @@ struct BankAccountTests {
         // Arrange
         let bankAccount = BankAccount(accountNumber: "123456", balance: 500)
         
-        let feePercentage: Double = 0.02 // 2%
-        
         let depositAmount: Double = 200.0
         let expectedBalance: Double = 696.0
         
         // Act
-        bankAccount.deposit(amount: depositAmount, depositType: .transfer)
+        try? bankAccount.deposit(amount: depositAmount, depositType: .transfer)
         
         // Assert
         #expect(bankAccount.getBalance() == expectedBalance)
+    }
+    
+    @Test
+    func depositing_negetive_amount_results_in_invalid_amount_error() {
+        let bankAccount = BankAccount(accountNumber: "123456", balance: 500)
+        
+        #expect(throws: BankAccountError.invalidAmount, "Depositing negative amount did not throw an error.") {
+            try bankAccount.deposit(amount: -10, depositType: .check)
+        }
     }
 }
 
