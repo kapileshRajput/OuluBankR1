@@ -4,7 +4,7 @@
 ## Bank Account Tests for Deposit and Withdraw (Unit Tests)
 
 - [Done] When deposit using check or cash then bank balance increases.  
-- When deposit using transfer then charge fee to amount deposited.  
+- [Done] When deposit using transfer then charge 2% fee to amount deposited.  
 - Depositing negative amount is not allowed. 
 - Withdrawing with insufficient balance results in penalty. 
 - Deposited amount is added to the transaction history. 

@@ -21,13 +21,16 @@ class BankAccount {
     public func deposit(amount: Double, depositType: DepositType) {
         guard amount > 0 else { return }
         
+        let transferFeePercentage: Double = 0.02 // 2%
+        
         switch depositType {
         case .check, .cash:
             self.balance += amount
+            
         case .transfer:
-            print("Do nothing!")
+            let amountAfterFee = amount - (amount * transferFeePercentage) // [ depositeAmount - transferFee ]
+            self.balance += amountAfterFee
         }
-        
     }
     
     public func getBalance() -> Double {

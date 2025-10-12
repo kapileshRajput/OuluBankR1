@@ -9,17 +9,35 @@ import Testing
 @testable import OuluBankR1
 
 struct BankAccountTests {
-
+    
     @Test(arguments: [DepositType.check, DepositType.cash])
     func deposit_amount_using_check_or_cash_increases_balance(_ depositType: DepositType) {
         // ARRANGE [Can be multiple arrange statements.]
         let bankAccount = BankAccount(accountNumber: "1223456", balance: 500)
+        let depositAmount: Double = 200.0
         
         // ACT/ACTION [It is a good practice to make sure that ACT part is only a single line.]
-        bankAccount.deposit(amount: 200, depositType: depositType)
+        bankAccount.deposit(amount: depositAmount, depositType: depositType)
         
         // ASSERT [Can be multiple asserts.]
         #expect(bankAccount.getBalance() == 700)
+    }
+    
+    @Test
+    func depositing_using_transfer_will_charges_fee() {
+        // Arrange
+        let bankAccount = BankAccount(accountNumber: "123456", balance: 500)
+        
+        let feePercentage: Double = 0.02 // 2%
+        
+        let depositAmount: Double = 200.0
+        let expectedBalance: Double = 696.0
+        
+        // Act
+        bankAccount.deposit(amount: depositAmount, depositType: .transfer)
+        
+        // Assert
+        #expect(bankAccount.getBalance() == expectedBalance)
     }
 }
 
