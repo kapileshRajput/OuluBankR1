@@ -10,10 +10,12 @@ import Foundation
 class BankAccount {
     private var balance: Double = 0.0
     private let accountNumber: String
+    private var transactions: [Transaction]
     
     init(accountNumber: String, balance: Double) {
         self.accountNumber = accountNumber
         self.balance = balance
+        self.transactions = []
     }
     
     public func deposit(amount: Double, depositType: DepositType) throws {
@@ -31,6 +33,8 @@ class BankAccount {
             let amountAfterFee = amount - (amount * transferFeePercentage) // [ depositeAmount - transferFee ]
             self.balance += amountAfterFee
         }
+        
+        self.addTransaction(type: .deposit, amount: amount)
     }
     
     public func withdraw(amount: Double, withdrawType: WithdrawType) throws {
@@ -49,10 +53,20 @@ class BankAccount {
         }
         
         self.balance -= amount
+        self.addTransaction(type: .withdraw, amount: amount)
     }
     
     public func getBalance() -> Double {
         return self.balance
+    }
+    
+    public func getTransactions() -> [Transaction] {
+        return self.transactions
+    }
+    
+    private func addTransaction(type: TransactionType, amount: Double) {
+        let transaction = Transaction(date: Date(), type: type, amount: amount)
+        self.transactions.append(transaction)
     }
 }
 
@@ -64,6 +78,16 @@ enum WithdrawType {
     case cash, check
 }
 
+enum TransactionType {
+    case deposit, withdraw
+}
+
 enum BankAccountError: Error {
     case invalidAmount
+}
+
+struct Transaction {
+    let date: Date
+    let type: TransactionType
+    let amount: Double
 }

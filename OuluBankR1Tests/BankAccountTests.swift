@@ -75,6 +75,42 @@ struct BankAccountTests {
                 try bankAccount.withdraw(amount: -10, withdrawType: .check)
             }
     }
+    
+    
+    @Test
+    func depositing_amount_is_added_to_the_transaction_history() {
+        let bankAccount = BankAccount(accountNumber: "123456", balance: 500)
+        
+        try? bankAccount.deposit(amount: 100, depositType: .check)
+        
+        let transactions = bankAccount.getTransactions()
+        
+        #expect(
+            bankAccount.getTransactions().count == 1,
+            "Transactions count was not increated after deposit."
+        )
+        #expect(transactions[0].amount == 100, "First transaction's amount is not matching.")
+        #expect(transactions[0].type == .deposit, "First transaction's type is not matching.")
+    }
+    
+    @Test
+    func withdrawing_amount_is_added_to_the_transaction_history() {
+        let bankAccount = BankAccount(accountNumber: "123456", balance: 500)
+        
+        try? bankAccount.withdraw(amount: 100, withdrawType: .check)
+        
+        let transactions = bankAccount.getTransactions()
+        
+        #expect(
+            bankAccount.getTransactions().count == 1,
+            "Transactions count was not increated after deposit."
+        )
+        #expect(transactions[0].amount == 100, "First transaction's amount is not matching.")
+        #expect(
+            transactions[0].type == .withdraw,
+            "First transaction's type is not matching."
+        )
+    }
 }
 
 /*

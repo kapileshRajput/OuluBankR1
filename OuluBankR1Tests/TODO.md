@@ -6,8 +6,9 @@
 - [Done] When deposit using check or cash then bank balance increases.  
 - [Done] When deposit using transfer then charge 2% fee to amount deposited.  
 - [Done] Depositing negative amount is not allowed. 
-- Withdrawing with insufficient balance results in penalty. 
-- Deposited amount is added to the transaction history. 
+- [Done] Withdrawing with insufficient balance results in penalty. 
+- [Done] Deposited amount is added to the transaction history. 
+- [Done] Withdrawn amount is added to the transaction history. 
 
 ## APRService Tests 
 
