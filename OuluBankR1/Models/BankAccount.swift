@@ -33,6 +33,24 @@ class BankAccount {
         }
     }
     
+    public func withdraw(amount: Double, withdrawType: WithdrawType) throws {
+        guard amount > 0 else {
+            throw BankAccountError.invalidAmount
+        }
+        
+        guard amount <= self.balance else {
+            let overdraftAmount = amount - self.balance
+            let penaltyPercentage: Double = 0.10 // 10% of the overdraft amount balance
+            
+            let penaltyAmount = overdraftAmount * penaltyPercentage
+            
+            self.balance -= penaltyAmount
+            return
+        }
+        
+        self.balance -= amount
+    }
+    
     public func getBalance() -> Double {
         return self.balance
     }
@@ -42,6 +60,9 @@ enum DepositType {
     case cash, check, transfer
 }
 
+enum WithdrawType {
+    case cash, check
+}
 
 enum BankAccountError: Error {
     case invalidAmount

@@ -46,6 +46,35 @@ struct BankAccountTests {
             try bankAccount.deposit(amount: -10, depositType: .check)
         }
     }
+    
+    @Test
+    func withdrawing_amount_reduces_balance() {
+        let bankAccount = BankAccount(accountNumber: "123456", balance: 500)
+        
+        try? bankAccount.withdraw(amount: 100, withdrawType: .check)
+        
+        #expect(bankAccount.getBalance() == 400)
+    }
+    
+    @Test
+    func withdrawing_with_insufficient_balace_results_in_penalty() {
+        let bankAccount = BankAccount(accountNumber: "123456", balance: 500)
+        
+        try? bankAccount.withdraw(amount: 600, withdrawType: .check)
+        
+        #expect(bankAccount.getBalance() == 490)
+    }
+    
+    @Test
+    func withdrawing_negetive_amount_results_in_invalid_amount_error() {
+        let bankAccount = BankAccount(accountNumber: "123456", balance: 500)
+        
+        #expect(
+            throws: BankAccountError.invalidAmount,
+            "Withdrawing negative amount did not throw an error.") {
+                try bankAccount.withdraw(amount: -10, withdrawType: .check)
+            }
+    }
 }
 
 /*
