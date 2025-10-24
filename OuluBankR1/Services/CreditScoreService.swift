@@ -24,3 +24,11 @@ struct CreditScoreService {
 }
 // END OF CANNOT CHANGE THIS CODE
 
+
+// NOTE: We are creating & making CreditScoreService conform to this Protocol so, we can mock the CreditScoreService's "getCreditScore" method. That way we don't have to test this CreditScoreService (which is a third party dependency) of our own APRService and only focus on testing our own APRService.
+protocol CreditScoreServiceProtocol {
+    func getCreditScore(ssn: String) async throws -> CreditScore?
+}
+
+
+extension CreditScoreService: CreditScoreServiceProtocol { }
