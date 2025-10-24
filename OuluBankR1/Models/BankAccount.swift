@@ -28,13 +28,13 @@ class BankAccount {
         switch depositType {
         case .check, .cash:
             self.balance += amount
+            self.addTransaction(type: .deposit, amount: amount)
             
         case .transfer:
             let amountAfterFee = amount - (amount * transferFeePercentage) // [ depositeAmount - transferFee ]
             self.balance += amountAfterFee
+            self.addTransaction(type: .deposit, amount: amountAfterFee)
         }
-        
-        self.addTransaction(type: .deposit, amount: amount)
     }
     
     public func withdraw(amount: Double, withdrawType: WithdrawType) throws {
