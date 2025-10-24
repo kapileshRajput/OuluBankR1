@@ -12,8 +12,8 @@
 
 ## APRService Tests 
 
-- APR is calculated within expected range for valid SSN.
-- APR calculation fails for ssn with no credit score.  
+- [Done] APR is calculated within expected range for valid SSN.
+- [Done] APR calculation fails for ssn with no credit score.  
 
 ## Mocking
 

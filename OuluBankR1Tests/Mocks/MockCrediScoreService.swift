@@ -19,6 +19,9 @@ struct MockCrediScoreService: CreditScoreServiceProtocol {
         case "888-69-4321": // Bad credit score
             return CreditScore(score: 550, lastUpdated: "01/10/2025", reportedBy: "Experian")
         
+        case "111-11-1111": // Bad credit score
+            return CreditScore(score: nil, lastUpdated: "01/10/2025", reportedBy: "Experian")
+        
         default: // No credit score
             return nil
         }
