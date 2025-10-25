@@ -17,8 +17,8 @@
 
 ## Mocking
 
-- APR service should call get credit score on credit score service
-- APR service does not call get credit score for invalid ssn   
+- [Done] APR service should call get credit score on credit score service
+- [Done] APR service does not call get credit score for invalid ssn   
 
 ## UITests 
 

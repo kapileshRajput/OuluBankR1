@@ -10,7 +10,7 @@ import Testing
 
 struct APRServiceCreditScoreServiceTests {
     
-@Test
+    @Test
     func apr_service_calls_get_credit_score_on_credit_score_service() async throws {
         let validSSN = "123-45-6789"
         
@@ -28,6 +28,23 @@ struct APRServiceCreditScoreServiceTests {
             )
             
             let _ = try await aprService.getAPR(ssn: validSSN)
+        }
+    }
+    
+    @Test
+    func apr_service_does_not_call_get_credit_score_with_invalid_ssn() async throws {
+        var mockCreditScoreService = MockCrediScoreService()
+        
+        await confirmation("APR service called getCreditScore even with invalid SSN", expectedCount: 0) { confirmation in
+            mockCreditScoreService.onGetCreditScore = { ssn in
+                confirmation()
+                return CreditScore(score: 700, lastUpdated: "02/10/2025", reportedBy: "Experian")
+            }
+            
+            let aprService = APRService(
+                creditScoreService: mockCreditScoreService
+            )
+            let _ = try? await aprService.getAPR(ssn: "abc-123-xyz")
         }
     }
 }

@@ -29,6 +29,11 @@ struct APRService {
     
     func getAPR(ssn: String) async throws -> Double {
         
+        // check if ssn is valid or not:
+        if !ssn.isSSN {
+            throw APRServiceError.invalidSSN
+        }
+        
         // NOTE: we are mocking this crediScoreService and we are not testing it on the account of it being a third party dependency.
         guard let creditScore = try await creditScoreService.getCreditScore(ssn: ssn) else {
             /// thrown when the provided SSN is invalid.
@@ -50,3 +55,13 @@ struct APRService {
 }
 
 
+enum APRServiceError: LocalizedError {
+    case invalidSSN
+    
+    var errorDescription: String? {
+        switch self {
+        case .invalidSSN:
+            return NSLocalizedString("Invalid SSN.", comment: "Invalid SSN.")
+        }
+    }
+}

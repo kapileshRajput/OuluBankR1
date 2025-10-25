@@ -13,7 +13,9 @@ struct MockCrediScoreService: CreditScoreServiceProtocol {
     var onGetCreditScore: ((String) -> CreditScore?)?
     
     func getCreditScore(ssn: String) async throws -> OuluBankR1.CreditScore? {
+        
         if let onGetCreditScore = onGetCreditScore {
+            // This will only be used in case of the integration testing where we are using it to confirm that getCreditScore(ssn: String) method is being called from APRService.
             return onGetCreditScore(ssn)
         } else {
             switch ssn {
