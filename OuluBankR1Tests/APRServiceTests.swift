@@ -32,13 +32,13 @@ struct APRServiceTests {
             }
     }
     
-    @Test(arguments: ["222-22-2222", "122-2343-35", "1111-22-111"])
-    func apr_calculation_results_in_no_credit_score_found_error_for_invalid_ssn(ssn: String) async {
+    @Test(arguments: ["abc-123-xyz", "122-2343-35", "1111-22-111"])
+    func apr_calculation_results_in_invalid_ssn_error_for_invalid_ssn(ssn: String) async {
         let aprService = APRService(creditScoreService: MockCrediScoreService())
         
         await #expect(
-            throws: CreditScoreServiceError.noCreditScoreFound
-            , "Error not thrown even though credit score is not found for invalid SSN: \(ssn).") {
+            throws: APRServiceError.invalidSSN
+            , "Error not thrown even though SSN is invalid: \(ssn).") {
                 try await aprService.getAPR(ssn: ssn)
             }
     }
